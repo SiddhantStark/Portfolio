@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #fcfaff;
+  --surface: #ffffff;
+  --surface-elevated: #f5effe;
+  --border: #e4d9f7;
+  --fg: #1c132a;
+  --muted: #5f5075;
+  --accent: #7c3aed;
+  --accent-hover: #6d28d9;
+  --accent-soft: #ede9fe;
+  --accent-fg: #ffffff;
+}
+
+.dark {
+  --bg: #0f0a19;
+  --surface: #181028;
+  --surface-elevated: #221738;
+  --border: #332452;
+  --fg: #f4effd;
+  --muted: #b5a6cc;
+  --accent: #a78bfa;
+  --accent-hover: #c4b5fd;
+  --accent-soft: #2e1d52;
+  --accent-fg: #120b21;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-feature-settings: "rlig" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@layer utilities {
+  .lavender-shine-text {
+    background: linear-gradient(
+      110deg,
+      var(--fg) 15%,
+      var(--accent) 45%,
+      #c084fc 55%,
+      var(--fg) 85%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: lavender-shine 7s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .lavender-shine-text {
+    animation: none;
+    background: none;
+    color: var(--fg);
+    -webkit-background-clip: unset;
+    background-clip: unset;
+  }
+}
