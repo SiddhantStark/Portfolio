@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import {
   Bitter,
   Caveat,
+  Fira_Code,
   Handlee,
   Indie_Flower,
   Open_Sans,
@@ -19,6 +20,12 @@ import "./globals.css";
 const primarySans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+const firaCode = Fira_Code({
+  subsets: ["latin"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -74,6 +81,7 @@ const shantellSans = Shantell_Sans({
 
 const fontVariables = [
   primarySans.variable,
+  firaCode.variable,
   openSans.variable,
   caveat.variable,
   sourceCodePro.variable,

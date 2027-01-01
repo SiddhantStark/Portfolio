@@ -6,6 +6,7 @@ const config: Config = {
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/data/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
@@ -14,15 +15,19 @@ const config: Config = {
         surface: "var(--surface)",
         "surface-elevated": "var(--surface-elevated)",
         border: "var(--border)",
+        "border-strong": "var(--border-strong)",
         foreground: "var(--fg)",
         muted: "var(--muted)",
+        success: "var(--success)",
         accent: {
           DEFAULT: "var(--accent)",
           hover: "var(--accent-hover)",
           soft: "var(--accent-soft)",
+          "soft-fg": "var(--accent-soft-fg)",
           foreground: "var(--accent-fg)",
         },
         lavender: {
+          DEFAULT: "var(--lavender)",
           50: "#faf5ff",
           100: "#f3e8ff",
           200: "#e9d5ff",
@@ -38,6 +43,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
         "about-intro": ["var(--font-open-sans)", "system-ui", "sans-serif"],
         "about-school": ["var(--font-caveat)", "cursive"],
         "about-college": ["var(--font-source-code-pro)", "monospace"],
