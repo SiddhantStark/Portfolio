@@ -10,7 +10,7 @@ export type Project = {
   tags: string[];
   featured?: boolean;
   isPlaceholder?: boolean;
-  /** Optional GitHub repo name under PROFILE.githubUsername for live enrichment. */
+  /** GitHub repo name under PROFILE.githubUsername for live enrichment. */
   githubRepo?: string;
   githubUrl?: string;
   liveUrl?: string;
@@ -71,119 +71,162 @@ export const PROJECT_CATEGORIES: ProjectCategoryMeta[] = [
 ];
 
 /**
- * Curated placeholder projects matching the Stitch design.
- * Replace entries with real projects (and optional `githubRepo` slugs) when ready.
+ * Curated projects backed by Siddhant's real GitHub repositories (@SiddhantStark).
+ * Live metadata (language, stars, URLs) is enriched dynamically via fetchGitHubRepos.
  */
 export const PROJECTS: Project[] = [
   // 1. Live Projects
   {
-    id: "agentflow-studio",
-    title: "AgentFlow Studio",
+    id: "bnbloom",
+    title: "BnBloom",
     description:
-      "Placeholder description for a live multi-agent workflow studio with visual state inspection and deterministic run replay.",
+      "Full-stack hotel booking platform built with React 19, TypeScript, and shadcn/ui, paired with a Spring Boot backend.",
     category: "live",
-    tags: ["LangGraph", "FastAPI", "React"],
+    tags: ["TypeScript", "React 19", "shadcn/ui", "Spring Boot"],
     featured: true,
-    isPlaceholder: true,
+    image: "/images/projects/Bnbloom.webp",
     previewVariant: "workflow",
-    githubUrl: "https://github.com/SiddhantStark",
+    githubRepo: "BnBloom",
+    githubUrl: "https://github.com/SiddhantStark/BnBloom",
+    liveUrl: "https://bnbloom.netlify.app/",
   },
   {
-    id: "codegraph-rag",
-    title: "CodeGraph RAG",
+    id: "summerizer",
+    title: "Summerizer",
     description:
-      "Placeholder description for an AST-aware semantic repository explorer combining dependency graphs and hybrid vector search.",
+      "AI article summarizer powered by OpenAI's GPT model, built with React, Redux Toolkit, Tailwind CSS, and Vite.",
     category: "live",
-    tags: ["TypeScript", "Next.js", "pgvector"],
-    isPlaceholder: true,
+    tags: ["React", "Redux Toolkit", "Tailwind CSS", "OpenAI"],
+    featured: true,
+    image: "/images/projects/Summarizer.webp",
     previewVariant: "graph",
-    githubUrl: "https://github.com/SiddhantStark",
+    githubRepo: "Summerizer",
+    githubUrl: "https://github.com/SiddhantStark/Summerizer",
+    liveUrl: "https://summerizer2001.netlify.app/",
   },
 
   // 2. Ongoing Projects
   {
-    id: "pulseeval-bench",
-    title: "PulseEval Bench",
-    description:
-      "Placeholder description for an active evaluation harness tracking prompt regressions, latency percentiles, and tool-use accuracy.",
+    id: "luma",
+    title: "Luma",
+    description: "An AI-powered education platform currently in active development.",
     category: "ongoing",
-    tags: ["Python", "OpenTelemetry"],
-    progress: 65,
-    isPlaceholder: true,
-    githubUrl: "https://github.com/SiddhantStark",
+    tags: ["AI", "EdTech"],
+    featured: true,
+    image: "/images/projects/Luma.webp",
+    previewVariant: "workflow",
+    githubRepo: "Luma",
+    githubUrl: "https://github.com/SiddhantStark/Luma",
   },
   {
-    id: "localvoice-note",
-    title: "LocalVoice Note",
+    id: "ultron",
+    title: "U.L.T.R.O.N",
     description:
-      "Placeholder description for an offline-first voice memo and structured summary companion built for local inference.",
+      "Universal Language, Task, and Resource Orchestration Node.",
     category: "ongoing",
-    tags: ["Rust", "WebGPU"],
-    progress: 40,
-    isPlaceholder: true,
-    githubUrl: "https://github.com/SiddhantStark",
+    tags: ["AI", "Orchestration"],
+    previewVariant: "graph",
+    githubRepo: "U.L.T.R.O.N",
+    githubUrl: "https://github.com/SiddhantStark/U.L.T.R.O.N",
   },
 
   // 3. Made for Fun
   {
-    id: "anime-mood-matcher",
-    title: "Anime Mood Matcher",
-    description:
-      "Placeholder weekend experiment pairing natural-language vibe prompts with curated watchlist suggestions.",
+    id: "doomsday",
+    title: "Doomsday",
+    description: "Doomsday Ticket Monitor bot on Telegram built with Python.",
     category: "fun",
-    tags: ["Embeddings", "Vite"],
+    tags: ["Python", "Telegram Bot"],
+    kindLabel: "Automation Bot",
+    icon: "terminal",
+    githubRepo: "Doomsday",
+    githubUrl: "https://github.com/SiddhantStark/Doomsday",
+  },
+  {
+    id: "echo-ensemble",
+    title: "EchoEnsemble",
+    description:
+      "Personal web music player crafted with vanilla HTML, CSS, and JavaScript.",
+    category: "fun",
+    tags: ["HTML", "CSS", "JavaScript"],
+    kindLabel: "Audio Player",
+    icon: "music",
+    githubRepo: "EchoEnsemble",
+    githubUrl: "https://github.com/SiddhantStark/EchoEnsemble",
+    liveUrl: "https://echoensemble.netlify.app/",
+  },
+  {
+    id: "snapgram",
+    title: "SnapGram",
+    description:
+      "Social media application experiment built with TypeScript, React, Appwrite, and Tailwind CSS.",
+    category: "fun",
+    tags: ["TypeScript", "React", "Appwrite", "Tailwind CSS"],
     kindLabel: "Side Quest",
     icon: "sparkles",
-    isPlaceholder: true,
-    githubUrl: "https://github.com/SiddhantStark",
-  },
-  {
-    id: "commit-haiku",
-    title: "Commit Haiku",
-    description:
-      "Placeholder playful CLI hook that turns staged git diffs into concise three-line summaries for fun.",
-    category: "fun",
-    tags: ["Node.js", "CLI"],
-    kindLabel: "CLI Toy",
-    icon: "terminal",
-    isPlaceholder: true,
-    githubUrl: "https://github.com/SiddhantStark",
-  },
-  {
-    id: "synth-orbit",
-    title: "Synth Orbit",
-    description:
-      "Placeholder browser audio visualizer mapping ambient chords to calm concentric purple rings.",
-    category: "fun",
-    tags: ["Web Audio", "Canvas"],
-    kindLabel: "Visual Sketch",
-    icon: "music",
-    isPlaceholder: true,
-    githubUrl: "https://github.com/SiddhantStark",
+    githubRepo: "SnapGram",
+    githubUrl: "https://github.com/SiddhantStark/SnapGram",
   },
 
   // 4. College Projects (always last)
   {
-    id: "campus-study-scheduler",
-    title: "Campus Study Scheduler",
+    id: "promptify",
+    title: "Promptify",
     description:
-      "Placeholder summary for an academic coursework project exploring constraint-based timetable generation.",
+      "A platform to discover and share high-impact AI prompts designed to boost everyday productivity.",
     category: "college",
-    tags: ["Python", "SQLite"],
-    yearLabel: "Year Placeholder",
-    isPlaceholder: true,
-    githubUrl: "https://github.com/SiddhantStark",
+    tags: ["Next.js", "React", "JavaScript"],
+    yearLabel: "2023",
+    githubRepo: "Promptify",
+    githubUrl: "https://github.com/SiddhantStark/Promptify",
+    liveUrl: "https://promptify3000.vercel.app/",
   },
   {
-    id: "vision-document-scanner",
-    title: "Vision Document Scanner",
+    id: "easy-task-tracker",
+    title: "Easy Task Tracker",
     description:
-      "Placeholder summary for an undergraduate computer vision prototype for perspective correction and OCR.",
+      "A clean front-end task tracking application built with Angular and TypeScript.",
     category: "college",
-    tags: ["OpenCV", "Python"],
-    yearLabel: "Year Placeholder",
-    isPlaceholder: true,
-    githubUrl: "https://github.com/SiddhantStark",
+    tags: ["Angular", "TypeScript"],
+    yearLabel: "2024",
+    githubRepo: "Easy-Task-Tracker",
+    githubUrl: "https://github.com/SiddhantStark/Easy-Task-Tracker",
+    liveUrl: "https://easytasktracker.netlify.app/",
+  },
+  {
+    id: "stack-overflow-clone",
+    title: "Stack Overflow Clone",
+    description:
+      "Full-stack MERN Q&A application with authentication, Redux state management, and RESTful Express/MongoDB backend.",
+    category: "college",
+    tags: ["MongoDB", "Express", "React", "Node.js", "Redux"],
+    yearLabel: "2023",
+    githubRepo: "Stack-Overflow-Clone",
+    githubUrl: "https://github.com/SiddhantStark/Stack-Overflow-Clone",
+    liveUrl: "https://stack-overflow-clone3000.netlify.app/",
+  },
+  {
+    id: "meetups-planner",
+    title: "Meetups Planner",
+    description:
+      "Full-stack meetups planning web application built with Next.js, React, and MongoDB.",
+    category: "college",
+    tags: ["Next.js", "React", "MongoDB"],
+    yearLabel: "2023",
+    githubRepo: "Meetups-Planner",
+    githubUrl: "https://github.com/SiddhantStark/Meetups-Planner",
+    liveUrl: "https://meetups-planner.vercel.app/",
+  },
+  {
+    id: "expense-tracker",
+    title: "Expense Tracker",
+    description:
+      "React application for tracking and visualizing annual and monthly personal expenses.",
+    category: "college",
+    tags: ["React", "JavaScript"],
+    yearLabel: "2023",
+    githubRepo: "Expense_Tracker",
+    githubUrl: "https://github.com/SiddhantStark/Expense_Tracker",
+    liveUrl: "https://expense-tracker-3000.netlify.app/",
   },
 ];
-

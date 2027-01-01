@@ -310,6 +310,18 @@ export function ProjectCard({ project }: ProjectCardProps) {
     return (
       <article className="flex h-full flex-col justify-between gap-4 rounded-2xl border border-border bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent">
         <div className="flex flex-col gap-4">
+          {project.image ? (
+            <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-border bg-surface-elevated">
+              <img
+                src={project.image}
+                alt={`${project.title} screenshot`}
+                className="h-full w-full object-cover"
+              />
+            </div>
+          ) : (
+            <LivePreviewWireframe variant={project.previewVariant} />
+          )}
+
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="rounded-full border border-border bg-accent-soft px-3 py-1 text-xs font-medium text-accent-soft-fg">
               In Progress

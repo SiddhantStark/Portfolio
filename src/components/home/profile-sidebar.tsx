@@ -55,7 +55,7 @@ export function ProfileSidebar() {
       <div className="flex flex-col items-start gap-4">
         <div className="h-24 w-24 shrink-0 overflow-hidden rounded-full border-2 border-accent bg-surface">
           <Image
-            src="/images/siddhant_avatar.jpg"
+            src="/images/Profile_Pic.webp"
             alt={`${PROFILE.name} profile photo`}
             width={96}
             height={96}

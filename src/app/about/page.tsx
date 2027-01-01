@@ -159,15 +159,25 @@ export default function AboutPage() {
               key={item.id}
               className={`font-about-interests ${item.tiltClass} flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 pb-5 transition-transform duration-300 hover:rotate-0 hover:border-accent`}
             >
-              <div className="flex aspect-[4/3] flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border-strong bg-surface-elevated p-4 text-center">
-                <Camera
-                  className="h-5 w-5 text-accent dark:text-lavender"
-                  aria-hidden="true"
-                />
-                <span className="font-mono text-xs text-muted">
-                  {item.title} Photo Placeholder
-                </span>
-              </div>
+              {item.image ? (
+                <div className="aspect-[4/3] overflow-hidden rounded-xl border border-border bg-surface-elevated">
+                  <img
+                    src={item.image}
+                    alt={`${item.title} — ${item.caption}`}
+                    className={`h-full w-full object-cover ${item.imagePosition ?? "object-center"}`}
+                  />
+                </div>
+              ) : (
+                <div className="flex aspect-[4/3] flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border-strong bg-surface-elevated p-4 text-center">
+                  <Camera
+                    className="h-5 w-5 text-accent dark:text-lavender"
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-xs text-muted">
+                    {item.title} Photo Placeholder
+                  </span>
+                </div>
+              )}
               <div className="flex flex-col gap-0.5 px-1">
                 <h3 className="text-2xl font-bold text-foreground">
                   {item.title}

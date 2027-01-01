@@ -24,6 +24,7 @@ export type OffTheClockItem = {
   caption: string;
   tiltClass: string;
   image?: string;
+  imagePosition?: string;
 };
 
 export type PopCultureItem = {
@@ -170,6 +171,8 @@ export const OFF_THE_CLOCK_ITEMS: OffTheClockItem[] = [
     title: "Gym",
     caption: "Consistent strength training",
     tiltClass: "rotate-1",
+    image: "/images/About_Me_Gym.jpg",
+    imagePosition: "object-top",
   },
 ];
 

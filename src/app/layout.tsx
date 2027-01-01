@@ -96,6 +96,11 @@ export const metadata: Metadata = {
   title: `${PROFILE.name} — ${PROFILE.title}`,
   description:
     "Personal portfolio of Siddhant Prasad, an AI Engineer based in Bengaluru, India building AI-powered products, agents, and full-stack web applications.",
+  icons: {
+    icon: [{ url: "/images/favicon-circle.svg", type: "image/svg+xml" }],
+    shortcut: "/images/favicon-circle.svg",
+    apple: "/images/siddhant_avatar.jpg",
+  },
 };
 
 export default function RootLayout({

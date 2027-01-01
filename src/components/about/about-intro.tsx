@@ -88,7 +88,7 @@ export function AboutIntro() {
 
             <div className="aspect-square overflow-hidden rounded-xl border border-border bg-surface">
               <Image
-                src="/images/siddhant_avatar.jpg"
+                src="/images/About_Me.webp"
                 alt={`${PROFILE.name} portrait`}
                 width={320}
                 height={320}

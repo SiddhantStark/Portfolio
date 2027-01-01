@@ -3,7 +3,12 @@ import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { BLOG_POSTS } from "@/data/blogs";
 import { PROFILE, SOCIAL_LINKS } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
-import { enrichProjectsWithGitHub, fetchGitHubRepos } from "@/lib/github";
+import {
+  enrichProjectsWithGitHub,
+  fetchGitHubActivity,
+  fetchGitHubRepos,
+} from "@/lib/github";
+import { fetchLeetCodeActivity } from "@/lib/leetcode";
 import { PlaceholderBadge } from "@/components/placeholder-badge";
 import { CodingActivity } from "@/components/home/coding-activity";
 import { HeroAtom } from "@/components/home/hero-atom";
@@ -11,11 +16,18 @@ import { ProfileSidebar } from "@/components/home/profile-sidebar";
 
 export default async function HomePage() {
   const hasLinkedRepos = PROJECTS.some((project) => Boolean(project.githubRepo));
-  const repos = hasLinkedRepos
-    ? await fetchGitHubRepos(PROFILE.githubUsername)
-    : [];
+  const [repos, githubActivity, leetcodeActivity] = await Promise.all([
+    hasLinkedRepos
+      ? fetchGitHubRepos(PROFILE.githubUsername)
+      : Promise.resolve([]),
+    fetchGitHubActivity(PROFILE.githubUsername),
+    fetchLeetCodeActivity(PROFILE.leetcodeUsername),
+  ]);
   const allProjects = enrichProjectsWithGitHub(PROJECTS, repos);
-  const featuredProjects = allProjects.slice(0, 3);
+  const featuredList = allProjects.filter((project) => project.featured);
+  const featuredProjects = (
+    featuredList.length >= 3 ? featuredList : allProjects
+  ).slice(0, 3);
   const latestBlogs = BLOG_POSTS.slice(0, 3);
 
   const github = SOCIAL_LINKS.find((link) => link.label === "GitHub");
@@ -162,7 +174,10 @@ export default async function HomePage() {
         </section>
 
         {/* 3. Coding Activity */}
-        <CodingActivity />
+        <CodingActivity
+          initialGitHub={githubActivity}
+          initialLeetCode={leetcodeActivity}
+        />
 
         {/* 4. Latest Blogs */}
         <section id="blogs" className="flex flex-col gap-6">

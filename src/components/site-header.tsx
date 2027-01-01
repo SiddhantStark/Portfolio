@@ -20,7 +20,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-screen-2xl items-center justify-between px-4 sm:px-6 lg:px-10">
+      <div className="flex h-16 w-full items-center justify-between px-4 sm:px-6 lg:px-10">
         <Link
           href="/"
           className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-foreground transition-colors hover:text-accent"

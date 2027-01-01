@@ -17,6 +17,11 @@
   --accent-soft-fg: #23005c;
   --lavender: #c4b5fd;
   --success: #10b981;
+  --heat-0: #efe8fa;
+  --heat-1: #dccbff;
+  --heat-2: #b996f9;
+  --heat-3: #8e5ee3;
+  --heat-4: #7041ce;
 }
 
 .dark {
@@ -34,6 +39,11 @@
   --accent-soft-fg: #c4b5fd;
   --lavender: #c4b5fd;
   --success: #10b981;
+  --heat-0: #1a1228;
+  --heat-1: #342357;
+  --heat-2: #553791;
+  --heat-3: #7d4ef0;
+  --heat-4: #c4b5fd;
 }
 
 html {

@@ -12,6 +12,7 @@ export const PROFILE = {
   location: "Bengaluru, India",
   email: "siddhantprasad.tvnl@gmail.com",
   githubUsername: "SiddhantStark",
+  leetcodeUsername: "The_Batman_Who_Codes",
   headline: "Building intelligent products, AI agents, and resilient web systems.",
   introParagraphs: [
     "Hi, I’m Siddhant, an AI Engineer who loves building applications, especially AI-powered products, AI agents, agentic workflows, and full-stack web applications. I enjoy reading about new research and innovations in AI. I started my career as a Full-Stack Developer.",
