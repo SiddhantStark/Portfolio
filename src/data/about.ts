@@ -107,8 +107,8 @@ export const JOURNEY_CHAPTERS: JourneyChapter[] = [
   {
     id: "ascendion",
     title: "Ascendion",
-    subtitle: "First Full-Time Company · [Role Placeholder]",
-    periodLabel: "[Dates Placeholder]",
+    subtitle: "First Full-Time Company · Associate Engineer",
+    periodLabel: "Nov 2024 – Oct 2026",
     summary:
       "First full-time engineering role. Role title, dates, key projects, and photos will be added once supplied.",
     fontClass: "font-about-career",

@@ -12,7 +12,9 @@ import { fetchLeetCodeActivity } from "@/lib/leetcode";
 import { PlaceholderBadge } from "@/components/placeholder-badge";
 import { CodingActivity } from "@/components/home/coding-activity";
 import { HeroAtom } from "@/components/home/hero-atom";
+import { ProfessionalExperience } from "@/components/home/professional-experience";
 import { ProfileSidebar } from "@/components/home/profile-sidebar";
+import { SkillsetAndTools } from "@/components/home/skillset-and-tools";
 
 export default async function HomePage() {
   const hasLinkedRepos = PROJECTS.some((project) => Boolean(project.githubRepo));
@@ -24,7 +26,10 @@ export default async function HomePage() {
     fetchLeetCodeActivity(PROFILE.leetcodeUsername),
   ]);
   const allProjects = enrichProjectsWithGitHub(PROJECTS, repos);
-  const featuredList = allProjects.filter((project) => project.featured);
+  const featuredOrder = ["luma", "summerizer", "bnbloom"];
+  const featuredList = featuredOrder
+    .map((id) => allProjects.find((project) => project.id === id))
+    .filter((project): project is NonNullable<typeof project> => Boolean(project));
   const featuredProjects = (
     featuredList.length >= 3 ? featuredList : allProjects
   ).slice(0, 3);
@@ -87,7 +92,10 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 2. Featured Projects */}
+        {/* 2. Professional Experience */}
+        <ProfessionalExperience />
+
+        {/* 3. Featured Projects */}
         <section id="projects" className="flex flex-col gap-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-1">
@@ -112,9 +120,19 @@ export default async function HomePage() {
             {featuredProjects.map((project) => (
               <article
                 key={project.id}
-                className="flex h-full flex-col justify-between gap-4 rounded-2xl border border-border bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent"
+                className="group flex h-full flex-col justify-between gap-4 rounded-2xl border border-border bg-surface p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent"
               >
                 <div className="flex flex-col gap-4">
+                  {project.image && (
+                    <div className="aspect-[16/9] overflow-hidden rounded-xl border border-border bg-surface-elevated">
+                      <img
+                        src={project.image}
+                        alt={`${project.title} screenshot`}
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  )}
+
                   <header className="flex items-start justify-between gap-2">
                     <h3 className="text-lg font-semibold leading-snug text-foreground">
                       {project.isPlaceholder
@@ -173,7 +191,10 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 3. Coding Activity */}
+        {/* 4. Professional Skillset & Tools */}
+        <SkillsetAndTools />
+
+        {/* 5. Coding Activity */}
         <CodingActivity
           initialGitHub={githubActivity}
           initialLeetCode={leetcodeActivity}
